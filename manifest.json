@@ -1,0 +1,8 @@
+{
+  "name": "Margaret's Phone",
+  "short_name": "Margaret",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1F4E8C"
+}

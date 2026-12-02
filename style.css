@@ -1,0 +1,197 @@
+/* Margaret's Phone - big text, one color, big buttons with space between them. */
+
+:root {
+  --blue: #1F4E8C;
+  --red: #B3261E;
+  --ink: #111111;
+  --soft-ink: #333333;
+  --bg: #FFFFFF;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+#app {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+}
+
+.screen {
+  min-height: 100dvh;
+  padding: 28px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+button { font-family: inherit; cursor: pointer; }
+button:focus-visible { outline: 5px solid #F2A900; outline-offset: 3px; }
+
+/* Home header */
+.hello { margin: 0; font-size: 28px; font-weight: 700; }
+.clock { margin: 0; font-size: 52px; font-weight: 700; line-height: 1.1; }
+.date { margin: 0; font-size: 24px; color: var(--soft-ink); }
+.header { display: flex; flex-direction: column; gap: 2px; padding: 0 6px; }
+
+.title { margin: 0; font-size: 40px; font-weight: 700; line-height: 1.1; }
+
+/* Big blue buttons */
+.home-buttons { display: flex; flex-direction: column; gap: 16px; flex-grow: 1; }
+
+.big {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  min-height: 104px;
+  padding: 16px 20px;
+  border: none;
+  border-radius: 24px;
+  background: var(--blue);
+  color: #FFFFFF;
+  text-align: left;
+}
+.home-buttons .big { flex-grow: 1; }
+.big:active { filter: brightness(0.85); }
+
+.circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: var(--blue);
+  font-size: 32px;
+  font-weight: 700;
+}
+.circle svg { width: 38px; height: 38px; stroke: var(--blue); }
+
+.words { display: flex; flex-direction: column; gap: 4px; }
+.label { font-size: 34px; font-weight: 700; line-height: 1.1; }
+.sub { font-size: 22px; line-height: 1.2; }
+
+/* Back button - same spot on every screen */
+.back {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 72px;
+  flex-shrink: 0;
+  padding: 0 20px;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 28px;
+  font-weight: 700;
+}
+.back svg { width: 32px; height: 32px; stroke: var(--ink); }
+
+.list { display: flex; flex-direction: column; gap: 16px; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+}
+.card .day { font-size: 24px; font-weight: 700; color: var(--blue); }
+.card .what { font-size: 32px; font-weight: 700; line-height: 1.15; }
+.card .when { font-size: 26px; }
+.message-text { margin: 0; font-size: 34px; line-height: 1.35; }
+
+/* Wide action buttons */
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  height: 110px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 24px;
+  background: var(--blue);
+  color: #FFFFFF;
+  font-size: 36px;
+  font-weight: 700;
+}
+.action svg { width: 40px; height: 40px; stroke: #FFFFFF; }
+.action.red { background: var(--red); }
+.action:active { filter: brightness(0.85); }
+
+/* Calling + sent screens */
+.center {
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 80px;
+  padding-bottom: 40px;
+  text-align: center;
+}
+.center-top { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #FFFFFF;
+  font-size: 88px;
+  font-weight: 700;
+}
+.avatar svg { width: 96px; height: 96px; stroke: #FFFFFF; }
+.big-line { margin: 0; font-size: 30px; }
+.hint { margin: 0; font-size: 26px; color: var(--soft-ink); }
+
+/* Photos */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  flex-grow: 1;
+}
+.photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 160px;
+  border: none;
+  border-radius: 20px;
+  color: var(--ink);
+  font-size: 26px;
+  font-weight: 700;
+}
+.photo svg { width: 56px; height: 56px; stroke: var(--ink); }
+.photo-big {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-grow: 1;
+  min-height: 300px;
+  border-radius: 24px;
+  font-size: 34px;
+  font-weight: 700;
+}
+.photo-big svg { width: 96px; height: 96px; stroke: var(--ink); }
