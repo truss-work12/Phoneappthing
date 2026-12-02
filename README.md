@@ -1,3 +1,5 @@
+Note: This was made for a computer science course. The class required us to use AI for this assignment. I wouldn't have used AI otherwise.
+
 # Margaret's Phone
 
 A simple phone home screen for Margaret, 82. She has trouble with small text, confusing icons and accidental taps, so this app keeps only the four things she uses:
